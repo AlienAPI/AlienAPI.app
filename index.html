@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AlienAPI — Systems, Simulations &amp; NLP3 Studio</title>
   <meta name="description" content="AlienAPI.app is the independent systems and simulation studio founded by David Earl Jones (Human Host One), home to Iron Scrypt, ChatQuest: The NLP3 Adventure, and The Genesis Engine." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <style>
     :root {
       --bg: #050705;
@@ -18,6 +22,7 @@
       --accent: #39ff14;
       --accent-dim: rgba(57, 255, 20, 0.12);
       --amber: #f5b041;
+      --danger: #ff5c5c;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
@@ -82,13 +87,23 @@
       color: var(--text);
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid rgba(57, 255, 20, 0.45);
+      object-fit: cover;
+      background: #070b07;
       display: inline-block;
+    }
+
+    .age-badge {
+      font-size: 0.72rem;
+      color: var(--amber);
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      background: rgba(245, 176, 65, 0.12);
+      padding: 2px 7px;
+      border-radius: 4px;
     }
 
     .nav-links {
@@ -97,6 +112,7 @@
       font-family: var(--font-mono);
       font-size: 0.85rem;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .nav-links a {
@@ -107,6 +123,24 @@
     .nav-links a:hover {
       color: var(--accent);
       text-decoration: none;
+    }
+
+    /* Notice Banner */
+    .age-banner {
+      background: rgba(245, 176, 65, 0.08);
+      border-bottom: 1px solid rgba(245, 176, 65, 0.3);
+      padding: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #f7d294;
+    }
+
+    .age-banner-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     /* Hero */
@@ -188,6 +222,11 @@
       background: #5aff3a;
       color: #050705;
       text-decoration: none;
+    }
+
+    .btn-danger {
+      border-color: rgba(255, 92, 92, 0.5);
+      color: #ff9c9c;
     }
 
     /* Sections */
@@ -377,6 +416,86 @@
       white-space: pre-wrap;
     }
 
+    /* 18+ Screener Modal */
+    .screener-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 3, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .screener-backdrop[hidden] {
+      display: none;
+    }
+
+    .screener-modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(245, 176, 65, 0.55);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .screener-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--amber);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .screener-modal h2 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+
+    .screener-modal p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .screener-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #050705;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 16px 0 20px;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .screener-check input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .screener-denied {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 92, 92, 0.45);
+      background: rgba(255, 92, 92, 0.08);
+      color: #ffb3b3;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -391,7 +510,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 50;
+      z-index: 120;
     }
 
     .toast.show {
@@ -417,11 +536,37 @@
 </head>
 <body>
 
+  <!-- 18+ Age Screener Modal -->
+  <div id="ageScreener" class="screener-backdrop" role="dialog" aria-modal="true" aria-labelledby="screenerTitle" hidden>
+    <div class="screener-modal">
+      <div class="screener-kicker">18+ Age Gate &amp; Notice</div>
+      <h2 id="screenerTitle">Adults 18+ Only</h2>
+      <p>
+        AlienAPI.app hosts tactical simulations, experimental systems research, and references to AI-assisted tooling governed by 18+ usage terms.
+      </p>
+      <p>
+        Core browser simulations run locally with live Gemini API calls locked to the studio owner. By continuing, you confirm you meet the minimum age requirement.
+      </p>
+      <label class="screener-check" for="ageConfirmBox">
+        <input id="ageConfirmBox" type="checkbox" />
+        <span>I confirm that I am 18 years of age or older.</span>
+      </label>
+      <div class="cta-row">
+        <button type="button" id="ageEnterBtn" class="btn btn-primary">Enter AlienAPI.app</button>
+        <button type="button" id="ageExitBtn" class="btn btn-danger">Under 18 / Exit</button>
+      </div>
+      <div id="ageDeniedMsg" class="screener-denied" role="alert" hidden>
+        Access restricted to visitors 18+. Closing this portal or navigating away is recommended.
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="container nav-bar">
       <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <img src="/favicon-32x32.png" alt="AlienAPI emblem" class="brand-icon" width="24" height="24" />
         <span>ALIENAPI.APP</span>
+        <span class="age-badge">18+</span>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#games">Games</a>
@@ -429,21 +574,29 @@
         <a href="#research">Research</a>
         <a href="#press">Press Kit</a>
         <a href="#creator">Creator</a>
+        <button type="button" id="reopenScreenerBtn" class="btn" style="padding: 6px 12px; font-size: 0.76rem;">18+ Check</button>
       </nav>
     </div>
   </header>
+
+  <div class="age-banner" role="note">
+    <div class="container age-banner-inner">
+      <span>18+ NOTICE: Tactical simulations &amp; AI-assisted references are intended for adults 18+. Live Gemini API calls remain owner-locked.</span>
+      <span id="screenerStatusText">STATUS: UNVERIFIED</span>
+    </div>
+  </div>
 
   <main>
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="status-pill">INDEPENDENT SYSTEMS &amp; SIMULATION STUDIO</div>
+        <div class="status-pill">INDEPENDENT SYSTEMS &amp; SIMULATION STUDIO · 18+</div>
         <h1>Remote minds. Disposable hulls. <span>Dual-Use Commands.</span></h1>
         <p class="lead">
           AlienAPI builds local-first tactical simulations, cognitive tools, and NLP3-driven software where player intent—not twitch reflex—commands the theater.
         </p>
         <div class="cta-row">
-          <a href="#games" class="btn btn-primary">Explore Games</a>
+          <a href="#games" class="btn btn-primary" data-gated-link="true">Explore Games</a>
           <a href="#engine" class="btn">Read the NLP3 Thesis</a>
           <a href="https://IsoMorphicWordsAndMaths.com" target="_blank" rel="noopener noreferrer" class="btn">IsoMorphicWordsAndMaths.com ↗</a>
         </div>
@@ -454,7 +607,7 @@
     <section id="games">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">Active Roster</div>
+          <div class="section-kicker">Active Roster · 18+</div>
           <h2>Games &amp; Tactical Simulations</h2>
           <p>Decoupled, local-first architectures engineered for clarity, doctrine, and long-term portability.</p>
         </div>
@@ -462,7 +615,7 @@
         <div class="grid-3">
           <article class="card">
             <div>
-              <span class="card-tag">FLAGSHIP · 3D TACTICAL</span>
+              <span class="card-tag">FLAGSHIP · 3D TACTICAL · 18+</span>
               <h3>Iron Scrypt</h3>
               <p>
                 A local-first 3D commander simulation built around multi-echelon doctrine (E1–E5), remote-operator hulls, <code>L0</code> human scout squads, and <code>GREEN → SEASONED</code> qualification patrols across Emerald Canopy and Canyon &amp; River theaters.
@@ -470,13 +623,13 @@
             </div>
             <div class="card-meta">
               <span>Browser / WebGL · Save &amp; Rollback</span>
-              <a href="#press">Press Sheet →</a>
+              <a href="https://iron-scrypt-doctrine-ai-hud.ai.studio/" target="_blank" rel="noopener noreferrer" data-gated-link="true">Launch Build ↗</a>
             </div>
           </article>
 
           <article class="card">
             <div>
-              <span class="card-tag">AUDIO STEALTH</span>
+              <span class="card-tag">AUDIO STEALTH · 18+</span>
               <h3>Iron Scrypt: Tunnel Rat</h3>
               <p>
                 An HTML5/TypeScript acoustic stealth module featuring Foley Touch wall-tapping with dynamic reverb echoes, Listen stance, patrolling sentry AI, and 0.5x calibration drill gates.
@@ -490,7 +643,7 @@
 
           <article class="card">
             <div>
-              <span class="card-tag amber">NLP3 ORIGINS</span>
+              <span class="card-tag amber">NLP3 ORIGINS · 18+</span>
               <h3>ChatQuest: The NLP3 Adventure</h3>
               <p>
                 A natural-language game engine where players craft individualized NLP3 command languages—without reserved coding syntax—to control, revise, and expand evolving challenges.
@@ -646,7 +799,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 AlienAPI · David Earl Jones · All Rights Reserved</div>
+      <div>© 2026 AlienAPI · David Earl Jones · 18+ · All Rights Reserved</div>
       <div>
         <a href="https://AlienAPI.app">AlienAPI.app</a> ·
         <a href="https://IsoMorphicWordsAndMaths.com" target="_blank" rel="noopener noreferrer">IsoMorphicWordsAndMaths.com</a>
@@ -658,10 +811,58 @@
 
   <script>
     (function () {
-      const btn = document.getElementById('copyPressBtn');
+      const STORAGE_KEY = 'alienapi_age_18_verified_v1';
+      const backdrop = document.getElementById('ageScreener');
+      const checkbox = document.getElementById('ageConfirmBox');
+      const enterBtn = document.getElementById('ageEnterBtn');
+      const exitBtn = document.getElementById('ageExitBtn');
+      const deniedMsg = document.getElementById('ageDeniedMsg');
+      const reopenBtn = document.getElementById('reopenScreenerBtn');
+      const statusText = document.getElementById('screenerStatusText');
+
+      const copyBtn = document.getElementById('copyPressBtn');
       const textEl = document.getElementById('pressBlurbText');
       const toast = document.getElementById('toast');
       let toastTimer = null;
+
+      function isVerified() {
+        try {
+          return localStorage.getItem(STORAGE_KEY) === 'true';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function setVerified(val) {
+        try {
+          if (val) {
+            localStorage.setItem(STORAGE_KEY, 'true');
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (err) {
+          // Ignore storage errors in restricted contexts
+        }
+        updateStatus();
+      }
+
+      function updateStatus() {
+        if (!statusText) return;
+        statusText.textContent = isVerified() ? 'STATUS: 18+ CONFIRMED' : 'STATUS: UNVERIFIED';
+      }
+
+      function openScreener(precheck) {
+        if (!backdrop) return;
+        if (checkbox) checkbox.checked = Boolean(precheck);
+        if (deniedMsg) deniedMsg.hidden = true;
+        backdrop.hidden = false;
+        if (checkbox) checkbox.focus();
+      }
+
+      function closeScreener() {
+        if (!backdrop) return;
+        backdrop.hidden = true;
+      }
 
       function showToast(msg) {
         toast.textContent = msg;
@@ -670,8 +871,48 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
       }
 
-      if (btn && textEl) {
-        btn.addEventListener('click', function () {
+      if (enterBtn) {
+        enterBtn.addEventListener('click', function () {
+          if (!checkbox || !checkbox.checked) {
+            if (deniedMsg) {
+              deniedMsg.textContent = 'Please check the 18+ confirmation box before entering.';
+              deniedMsg.hidden = false;
+            }
+            return;
+          }
+          setVerified(true);
+          closeScreener();
+          showToast('18+ confirmation saved');
+        });
+      }
+
+      if (exitBtn) {
+        exitBtn.addEventListener('click', function () {
+          setVerified(false);
+          if (deniedMsg) {
+            deniedMsg.textContent = 'Access restricted to visitors 18+. Closing this portal or navigating away is recommended.';
+            deniedMsg.hidden = false;
+          }
+        });
+      }
+
+      if (reopenBtn) {
+        reopenBtn.addEventListener('click', function () {
+          openScreener(isVerified());
+        });
+      }
+
+      document.querySelectorAll('[data-gated-link="true"]').forEach(function (el) {
+        el.addEventListener('click', function (evt) {
+          if (isVerified()) return;
+          evt.preventDefault();
+          openScreener(false);
+          showToast('Confirm 18+ first');
+        });
+      });
+
+      if (copyBtn && textEl) {
+        copyBtn.addEventListener('click', function () {
           const text = textEl.textContent || '';
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text)
@@ -691,6 +932,11 @@
             }
           }
         });
+      }
+
+      updateStatus();
+      if (!isVerified()) {
+        openScreener(false);
       }
     })();
   </script>
