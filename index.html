@@ -1,0 +1,698 @@
+<!-- index.html — AlienAPI.app Studio Headquarters (Standalone Zero-Dependency Single File) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlienAPI — Systems, Simulations &amp; NLP3 Studio</title>
+  <meta name="description" content="AlienAPI.app is the independent systems and simulation studio founded by David Earl Jones (Human Host One), home to Iron Scrypt, ChatQuest: The NLP3 Adventure, and The Genesis Engine." />
+  <style>
+    :root {
+      --bg: #050705;
+      --bg-panel: #0b0f0b;
+      --bg-panel-hover: #101710;
+      --border: #1e2d1e;
+      --border-bright: #39ff14;
+      --text: #e6efe6;
+      --text-muted: #93a693;
+      --accent: #39ff14;
+      --accent-dim: rgba(57, 255, 20, 0.12);
+      --amber: #f5b041;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 7, 5, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(57, 255, 20, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p.lead {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #050705;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #5aff3a;
+      color: #050705;
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(57, 255, 20, 0.55);
+      background: var(--bg-panel-hover);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      border: 1px solid rgba(57, 255, 20, 0.35);
+      background: var(--accent-dim);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+    }
+
+    .card-tag.amber {
+      color: var(--amber);
+      border-color: rgba(245, 176, 65, 0.35);
+      background: rgba(245, 176, 65, 0.1);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Formula Box */
+    .formula-box {
+      background: #070b07;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      margin-bottom: 24px;
+    }
+
+    .formula-box .eq {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .formula-box .sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Dual-Use Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: #090e09;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--accent-dim);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Press & Toast */
+    .press-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .press-blurb {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--text);
+      background: #050705;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      white-space: pre-wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #050705;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ALIENAPI.APP</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#games">Games</a>
+        <a href="#engine">NLP3 Engine</a>
+        <a href="#research">Research</a>
+        <a href="#press">Press Kit</a>
+        <a href="#creator">Creator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">INDEPENDENT SYSTEMS &amp; SIMULATION STUDIO</div>
+        <h1>Remote minds. Disposable hulls. <span>Dual-Use Commands.</span></h1>
+        <p class="lead">
+          AlienAPI builds local-first tactical simulations, cognitive tools, and NLP3-driven software where player intent—not twitch reflex—commands the theater.
+        </p>
+        <div class="cta-row">
+          <a href="#games" class="btn btn-primary">Explore Games</a>
+          <a href="#engine" class="btn">Read the NLP3 Thesis</a>
+          <a href="https://IsoMorphicWordsAndMaths.com" target="_blank" rel="noopener noreferrer" class="btn">IsoMorphicWordsAndMaths.com ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games & Simulations -->
+    <section id="games">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Active Roster</div>
+          <h2>Games &amp; Tactical Simulations</h2>
+          <p>Decoupled, local-first architectures engineered for clarity, doctrine, and long-term portability.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="card-tag">FLAGSHIP · 3D TACTICAL</span>
+              <h3>Iron Scrypt</h3>
+              <p>
+                A local-first 3D commander simulation built around multi-echelon doctrine (E1–E5), remote-operator hulls, <code>L0</code> human scout squads, and <code>GREEN → SEASONED</code> qualification patrols across Emerald Canopy and Canyon &amp; River theaters.
+              </p>
+            </div>
+            <div class="card-meta">
+              <span>Browser / WebGL · Save &amp; Rollback</span>
+              <a href="#press">Press Sheet →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">AUDIO STEALTH</span>
+              <h3>Iron Scrypt: Tunnel Rat</h3>
+              <p>
+                An HTML5/TypeScript acoustic stealth module featuring Foley Touch wall-tapping with dynamic reverb echoes, Listen stance, patrolling sentry AI, and 0.5x calibration drill gates.
+              </p>
+            </div>
+            <div class="card-meta">
+              <span>Standalone Module · Foley Audio</span>
+              <a href="https://github.com/orgs/AlienAPI/repositories" target="_blank" rel="noopener noreferrer">GitHub Org ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag amber">NLP3 ORIGINS</span>
+              <h3>ChatQuest: The NLP3 Adventure</h3>
+              <p>
+                A natural-language game engine where players craft individualized NLP3 command languages—without reserved coding syntax—to control, revise, and expand evolving challenges.
+              </p>
+            </div>
+            <div class="card-meta">
+              <span>Plugin / Standalone Roadmap</span>
+              <a href="#engine">Engine Spec →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Engine: NLP3 & Genesis Engine -->
+    <section id="engine">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Core Architecture</div>
+          <h2>NLP3 Scrypting &amp; Dual-Use Commands</h2>
+          <p>
+            Drawn from <strong>The Genesis Engine</strong>, <strong>IsoMorphic Words &amp; Maths™</strong>, and <strong>ExplicitPrompt</strong>—every command is engineered to work cleanly across both human minds and machine execution.
+          </p>
+        </div>
+
+        <div class="formula-box">
+          <div class="eq">NLP3 = NLP1 × NLP2</div>
+          <div class="sub">
+            Human natural language (NLP1) metamodeled into explicit, human-readable operational prompts and rules (NLP2)—producing executable intent across both Carbon (operator discipline) and Silicon (deterministic AI).
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dual-Use Command</th>
+                <th>Carbon (Human Commander)</th>
+                <th>Silicon (AI Squad / Drone)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>RECON_FIRST</code></td>
+                <td>Hold armor back until <code>L0</code> scout eyes confirm the ridge and high ground.</td>
+                <td>Prioritize spotter vectors, covert posture, and target painting before firing lines.</td>
+              </tr>
+              <tr>
+                <td><code>SECTOR_LOCK</code></td>
+                <td>Maintain firing-lane discipline and refuse premature chase impulses.</td>
+                <td>Anchor squad rally vectors and perimeter threat triage inside the assigned sector.</td>
+              </tr>
+              <tr>
+                <td><code>RELEASE_RALLY</code></td>
+                <td>Commit consciously when opportunity outweighs risk—turning defense into push.</td>
+                <td>Clear <code>aiRallyLock</code> and transition units forward to the active rally point.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Tools -->
+    <section id="research">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Open Tools &amp; Research</div>
+          <h2>Companion Systems</h2>
+          <p>Standalone tools and frameworks powering the AlienAPI simulation ecosystem.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="card-tag">OPEN SOURCE · CC-BY-NC-4.0</span>
+              <h3>Genesis Engine 4-Dial Prompt Compiler</h3>
+              <p>
+                A zero-dependency standalone HTML compiler with local preset storage, JSON export/import, and G.E.T. limit diagnostics for crafting structured NLP2 ExplicitPrompts.
+              </p>
+            </div>
+            <div class="card-meta">
+              <span>Offline-Ready Single File</span>
+              <a href="https://alienapi.github.io/genesis-engine-prompt-generator/" target="_blank" rel="noopener noreferrer">Launch Tool ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">MONOGRAPH &amp; TUTOR</span>
+              <h3>IsoMorphic Words &amp; Maths™</h3>
+              <p>
+                The foundational framework on invariant thought, RPN stack mechanics, cross-domain isomorphs, and General Scrypting Theory behind every AlienAPI release.
+              </p>
+            </div>
+            <div class="card-meta">
+              <span>Research Hub · Live Tutor</span>
+              <a href="https://IsoMorphicWordsAndMaths.com" target="_blank" rel="noopener noreferrer">Visit Site ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Press Kit -->
+    <section id="press">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Press &amp; Media</div>
+          <h2>Studio Fact Sheet &amp; Press Blurb</h2>
+          <p>Ready-to-paste copy for articles, social posts, and showcase listings.</p>
+        </div>
+
+        <div class="press-box">
+          <div class="grid-3" style="margin-bottom: 18px;">
+            <div>
+              <div class="section-kicker" style="margin-bottom:4px;">Studio</div>
+              <div><strong>AlienAPI</strong> (<code>AlienAPI.app</code>)</div>
+            </div>
+            <div>
+              <div class="section-kicker" style="margin-bottom:4px;">Founder / Architect</div>
+              <div><strong>David Earl Jones</strong> (Human Host One)</div>
+            </div>
+            <div>
+              <div class="section-kicker" style="margin-bottom:4px;">Contact</div>
+              <div><a href="mailto:DavidEarlJones@AlienAPI.app">DavidEarlJones@AlienAPI.app</a></div>
+            </div>
+          </div>
+
+          <div id="pressBlurbText" class="press-blurb">AlienAPI (AlienAPI.app) is an independent systems and simulation studio founded by David Earl Jones (Human Host One). Its flagship project, Iron Scrypt, is a local-first 3D commander simulation built around multi-echelon doctrine, remote-operator disposable hulls, and NLP3 Dual-Use Commands (NLP3 = NLP1 × NLP2) derived from The Genesis Engine and IsoMorphic Words &amp; Maths™—where the exact same explicit command structures human discipline and AI squad execution.</div>
+
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" id="copyPressBtn">Copy Press Blurb</button>
+            <a href="mailto:DavidEarlJones@AlienAPI.app?subject=AlienAPI%20Press%20Inquiry" class="btn">Email Press Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator -->
+    <section id="creator">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">About the Creator</div>
+          <h2>David Earl Jones · Human Host One</h2>
+          <p>
+            Independent systems architect, author, and software developer operating under the <strong>AlienAPI</strong> publishing and research imprint. Focused on local-first software, high-contrast zero-dependency interfaces, and decoupled simulation architectures that prioritize human agency and invariant reasoning.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 AlienAPI · David Earl Jones · All Rights Reserved</div>
+      <div>
+        <a href="https://AlienAPI.app">AlienAPI.app</a> ·
+        <a href="https://IsoMorphicWordsAndMaths.com" target="_blank" rel="noopener noreferrer">IsoMorphicWordsAndMaths.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Press blurb copied to clipboard</div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('copyPressBtn');
+      const textEl = document.getElementById('pressBlurbText');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      if (btn && textEl) {
+        btn.addEventListener('click', function () {
+          const text = textEl.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+              .then(() => showToast('Press blurb copied to clipboard'))
+              .catch(() => showToast('Select text manually to copy'));
+          } else {
+            const range = document.createRange();
+            range.selectNodeContents(textEl);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            try {
+              document.execCommand('copy');
+              showToast('Press blurb copied to clipboard');
+            } catch (err) {
+              showToast('Select text manually to copy');
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
